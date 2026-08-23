@@ -6,6 +6,20 @@ import { LinkMark } from "./site-chrome";
 const accessKey = "fabio-rola-library-access";
 const leadEndpoint = "https://fabiorola-library.mrfrola.workers.dev/library-access";
 
+function readAccess() {
+  if (typeof window === "undefined") return false;
+  const local = window.localStorage.getItem(accessKey) === "granted";
+  const session = window.sessionStorage.getItem(accessKey) === "granted";
+  const cookie = document.cookie.split("; ").some((item) => item === `${accessKey}=granted`);
+  return local || session || cookie;
+}
+
+function saveAccess() {
+  window.localStorage.setItem(accessKey, "granted");
+  window.sessionStorage.setItem(accessKey, "granted");
+  document.cookie = `${accessKey}=granted; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+}
+
 type LibraryContextValue = {
   hasAccess: boolean;
   isReady: boolean;
@@ -20,21 +34,21 @@ export function LibraryAccessProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const storedAccess = window.localStorage.getItem(accessKey) === "granted";
+    const storedAccess = readAccess();
     setHasAccess(storedAccess);
     setIsReady(true);
     if (storedAccess) setIsOpen(false);
   }, []);
 
   function grantAccess() {
-    window.localStorage.setItem(accessKey, "granted");
+    saveAccess();
     setHasAccess(true);
     setIsOpen(false);
     window.location.assign("/biblioteca");
   }
 
   const open = useCallback(() => {
-    if (window.localStorage.getItem(accessKey) === "granted") {
+    if (readAccess()) {
       window.location.assign("/biblioteca");
       return;
     }
@@ -57,7 +71,9 @@ export function LibraryProtected({ children }: { children: ReactNode }) {
     if (library.isReady && !library.hasAccess) library.open();
   }, [library.hasAccess, library.isReady, library.open]);
 
-  if (!library.isReady || !library.hasAccess) {
+  if (!library.isReady) return null;
+
+  if (!library.hasAccess) {
     return <main className="library-locked section-shell"><p className="eyebrow">BIBLIOTECA DE IA</p><h1>O acesso é gratuito.</h1><p>Deixa o teu nome e email para entrar.</p><LibraryAccessTrigger className="button button-primary">Entrar na Biblioteca <LinkMark /></LibraryAccessTrigger></main>;
   }
 

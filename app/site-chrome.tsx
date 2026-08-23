@@ -15,5 +15,5 @@ export function LinkMark({ className = "" }: { className?: string }) {
   return <svg className={`link-mark ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M10 7h7v7" /></svg>;
 }
 export function SiteFooter() {
-  return <footer className="site-footer section-shell"><div><p className="eyebrow">FÁBIO ROLA</p><p className="footer-line">Cria. Aprende. Resolve.</p></div><div className="footer-links"><a href="/projetos">Projetos</a><LibraryAccessTrigger>Biblioteca</LibraryAccessTrigger><a href="/trabalhar-comigo">Trabalhar comigo</a><a href="/contacto">Contacto</a></div><p className="footer-meta">© {new Date().getFullYear()} Fábio Rola</p></footer>;
+  return <footer className="site-footer section-shell"><div className="footer-links"><a href="/projetos">Projetos</a><LibraryAccessTrigger>Biblioteca</LibraryAccessTrigger><a href="/trabalhar-comigo">Trabalhar comigo</a><a href="/contacto">Contacto</a></div></footer>;
 }
