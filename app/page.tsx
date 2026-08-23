@@ -24,7 +24,6 @@ export default function Home() {
           <div className="portrait-grid" aria-hidden="true" />
           <div className="portrait-tab">A CRIAR / 01</div>
           <img src="/images/fabio-rola-hero.webp" alt="Fábio Rola" width="900" height="900" />
-          <div className="portrait-mark" aria-hidden="true">FR</div>
         </div>
       </section>
       <section className="intro-band section-shell">

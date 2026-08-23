@@ -8,6 +8,7 @@ const leadEndpoint = "https://fabiorola-library.mrfrola.workers.dev/library-acce
 
 type LibraryContextValue = {
   hasAccess: boolean;
+  isReady: boolean;
   open: () => void;
 };
 
@@ -15,10 +16,14 @@ const LibraryContext = createContext<LibraryContextValue | null>(null);
 
 export function LibraryAccessProvider({ children }: { children: ReactNode }) {
   const [hasAccess, setHasAccess] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    setHasAccess(window.localStorage.getItem(accessKey) === "granted");
+    const storedAccess = window.localStorage.getItem(accessKey) === "granted";
+    setHasAccess(storedAccess);
+    setIsReady(true);
+    if (storedAccess) setIsOpen(false);
   }, []);
 
   function grantAccess() {
@@ -28,8 +33,14 @@ export function LibraryAccessProvider({ children }: { children: ReactNode }) {
     window.location.assign("/biblioteca");
   }
 
-  const open = useCallback(() => setIsOpen(true), []);
-  const value = useMemo(() => ({ hasAccess, open }), [hasAccess, open]);
+  const open = useCallback(() => {
+    if (window.localStorage.getItem(accessKey) === "granted") {
+      window.location.assign("/biblioteca");
+      return;
+    }
+    setIsOpen(true);
+  }, []);
+  const value = useMemo(() => ({ hasAccess, isReady, open }), [hasAccess, isReady, open]);
 
   return <LibraryContext.Provider value={value}>{children}<LibraryAccessModal isOpen={isOpen} onClose={() => setIsOpen(false)} onSuccess={grantAccess} /></LibraryContext.Provider>;
 }
@@ -43,10 +54,10 @@ export function LibraryProtected({ children }: { children: ReactNode }) {
   const library = useLibrary();
 
   useEffect(() => {
-    if (!library.hasAccess) library.open();
-  }, [library.hasAccess, library.open]);
+    if (library.isReady && !library.hasAccess) library.open();
+  }, [library.hasAccess, library.isReady, library.open]);
 
-  if (!library.hasAccess) {
+  if (!library.isReady || !library.hasAccess) {
     return <main className="library-locked section-shell"><p className="eyebrow">BIBLIOTECA DE IA</p><h1>O acesso é gratuito.</h1><p>Deixa o teu nome e email para entrar.</p><LibraryAccessTrigger className="button button-primary">Entrar na Biblioteca <LinkMark /></LibraryAccessTrigger></main>;
   }
 
