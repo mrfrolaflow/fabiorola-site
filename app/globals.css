@@ -22,6 +22,7 @@ nav a:hover,nav .is-active{color:var(--paper)}
 .hero-description{max-width:480px;color:#c7c8c1;font-size:1.05rem;line-height:1.65;letter-spacing:-.02em}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .button{display:inline-flex;align-items:center;gap:18px;padding:14px 17px;border:1px solid var(--line);font-size:.83rem;font-weight:700;transition:transform 160ms ease,background 160ms ease}
+.link-mark{width:1.08em;height:1.08em;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
 .button:hover{transform:translateY(-2px)}
 .button-primary{background:var(--acid);border-color:var(--acid);color:var(--ink)}
 .button-quiet:hover{background:#1b1d19}
@@ -42,14 +43,14 @@ nav a:hover,nav .is-active{color:var(--paper)}
 .path-number{color:var(--acid);font-size:.7rem;font-weight:700}
 .path-card h3{margin:0 0 7px;font-size:1.4rem;letter-spacing:-.045em}
 .path-card p{margin:0;max-width:550px;color:var(--muted);font-size:.96rem;line-height:1.45;letter-spacing:-.015em}
-.path-arrow{font-size:1.7rem}
+.path-arrow{width:1.45rem;height:1.45rem;stroke-width:1.55}
 .project-teaser{position:relative;overflow:hidden;display:grid;grid-template-columns:.38fr 1fr .4fr;gap:30px;padding:54px;min-height:420px;background:var(--acid);color:var(--ink)}
 .project-label{color:var(--ink);padding-top:8px}
 .project-content{align-self:center;max-width:650px}
 .project-content .eyebrow{color:rgba(9,10,9,.68)}
 .project-content h2{max-width:620px}
 .project-content p{max-width:550px;margin:20px 0 30px;font-size:1.05rem;line-height:1.5}
-.text-link{font-size:.86rem;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:4px}
+.text-link{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:4px}
 .project-orbit{align-self:end;justify-self:end;display:grid;place-items:center;width:186px;aspect-ratio:1;border:1px solid rgba(9,10,9,.5);border-radius:50%;transform:rotate(-13deg)}
 .project-orbit span{position:absolute;font-size:.61rem;font-weight:800;letter-spacing:.12em}
 .project-orbit span:nth-child(1){top:23px}
