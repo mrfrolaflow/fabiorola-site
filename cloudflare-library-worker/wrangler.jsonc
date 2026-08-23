@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "fabiorola-library",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NOTIFICATION_TO": "mrfrola@gmail.com",
+    "NOTIFICATION_FROM": "Biblioteca Fábio Rola <biblioteca@fabiorola.com>"
+  },
+  "secrets": {
+    "required": ["RESEND_API_KEY"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LibraryAccessProvider } from "./library-access";
 
 export const metadata: Metadata = {
   title: "Fábio Rola — Automações e produtos com IA",
@@ -20,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-PT">
-      <body>{children}</body>
+      <body><LibraryAccessProvider>{children}</LibraryAccessProvider></body>
     </html>
   );
 }
