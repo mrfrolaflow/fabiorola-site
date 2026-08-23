@@ -91,7 +91,7 @@ function LibraryAccessModal({ isOpen, onClose, onSuccess }: { isOpen: boolean; o
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
-    const website = String(form.get("website") ?? "").trim();
+    const website = "";
 
     if (!leadEndpoint) {
       setStatus("error");
@@ -115,7 +115,7 @@ function LibraryAccessModal({ isOpen, onClose, onSuccess }: { isOpen: boolean; o
     }
   }
 
-  return <div className="library-modal-backdrop" role="presentation"><section className="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-modal-title"><button className="modal-close" type="button" onClick={onClose} aria-label="Fechar">×</button><p className="eyebrow">ACESSO GRATUITO</p><h2 id="library-modal-title">Entra na Biblioteca.</h2><p>Guias práticos, ferramentas e decisões para criares com IA.</p><form onSubmit={submit}><label>Nome<input name="name" autoComplete="name" required maxLength={80} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={160} /></label><input className="honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" /><button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "A entrar…" : <>Aceder gratuitamente <LinkMark /></>}</button>{message && <p className="form-message" role="status">{message}</p>}<p className="form-note">Usamos estes dados apenas para te dar acesso e responder a pedidos ligados à Biblioteca.</p></form></section></div>;
+  return <div className="library-modal-backdrop" role="presentation"><section className="library-modal" role="dialog" aria-modal="true" aria-labelledby="library-modal-title"><button className="modal-close" type="button" onClick={onClose} aria-label="Fechar">×</button><p className="eyebrow">ACESSO GRATUITO</p><h2 id="library-modal-title">Entra na Biblioteca.</h2><p>Guias práticos, ferramentas e decisões para criares com IA.</p><form onSubmit={submit}><label>Nome<input name="name" autoComplete="name" required maxLength={80} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={160} /></label><button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "A entrar…" : <>Aceder gratuitamente <LinkMark /></>}</button>{message && <p className="form-message" role="status">{message}</p>}<p className="form-note">Usamos estes dados apenas para te dar acesso e responder a pedidos ligados à Biblioteca.</p></form></section></div>;
 }
 
 function useLibrary() {
