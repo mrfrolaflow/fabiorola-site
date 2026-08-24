@@ -38,8 +38,8 @@ export default function Home() {
       </section>
       <section className="project-teaser section-shell" aria-labelledby="project-title">
         <div className="project-label">PRÓXIMO PROJETO</div>
-        <div className="project-content"><p className="eyebrow">EM CONSTRUÇÃO / 001</p><h2 id="project-title">Chatbot de IA para WhatsApp e SMS.</h2><p>Um projeto prático, desde a versão gratuita de teste até ao que muda quando é usado num negócio real.</p><a className="text-link" href="/projetos">Ver todos os projetos <LinkMark /></a></div>
-        <div className="project-orbit" aria-hidden="true"><span>SMS</span><span>IA</span><span>WHATSAPP</span></div>
+        <div className="project-content"><p className="eyebrow">EM CONSTRUÇÃO / 001</p><h2 id="project-title">Pedidos desorganizados viram fichas de cliente limpas.</h2><p>Construído ao vivo com o Claude Code: um formulário recebe um pedido escrito à balda, e a IA devolve uma ficha organizada — pronta a usar.</p><a className="text-link" href="/projetos">Ver todos os projetos <LinkMark /></a></div>
+        <div className="project-orbit" aria-hidden="true"><span>FORMULÁRIO</span><span>IA</span><span>N8N</span></div>
       </section>
       <SiteFooter />
     </main>
